@@ -1,8 +1,13 @@
 import streamlit as st
 import pandas as pd
 import altair as alt
+import os
 
 st.set_page_config(page_title="Maalien myyntiraportti", layout="wide")
+
+# Jos datatiedostoa ei ole (esim. netissä), tehdään se ensin
+if not os.path.exists("myyntidata.csv"):
+    import tee_data
 
 df = pd.read_csv("myyntidata.csv")
 
